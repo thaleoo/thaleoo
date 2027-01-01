@@ -1,0 +1,41 @@
+name: desk
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/desk.yml"]
+
+permissions:
+  contents: write     # only to replace the drawing on the "desk" branch
+
+concurrency:
+  group: desk
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - run: python3 scripts/update.py out/desk.svg
+
+      # One commit, replaced each time, so main keeps a clean history.
+      - name: Publish to the desk branch
+        run: |
+          [ -f out/desk.svg ] || exit 0
+          cd out
+          git init -q -b desk
+          git add desk.svg
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Redraw the desk"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" desk
