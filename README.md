@@ -1,4 +1,6 @@
-<img src="assets/banner.svg" alt="Thaleo Osorio" width="100%"/>
+<img src="https://raw.githubusercontent.com/thaleoo/thaleoo/desk/desk.svg" alt="Thaleo's desk in pixel art: a shelf with one book per language, a print of the Lorenz attractor, a monitor scrolling git log, and mimo on a small screen by the window" width="100%"/>
+
+<sub>The weather in the window is real, and so are the commits on the screen. One book per language. Redrawn every hour by <a href="scripts/room.py">scripts/room.py</a>.</sub>
 
 Biological Engineering student at the Universidad Nacional de Colombia.
 I work on the mathematics and computation underneath natural phenomena, mostly in **Rust**.
@@ -13,11 +15,13 @@ I work on the mathematics and computation underneath natural phenomena, mostly i
 
 ### Building
 
-| | | |
-|---|---|---|
-| **[Cista](https://github.com/thaleoo/cista)** | Encrypted password manager for the terminal | `active` |
-| **Atrio** | End-to-end encrypted messaging in the terminal | `in development` |
-| **Computational physics** | Ising model, Monte Carlo, phase transitions | `ongoing` |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | | | |
+|---|---|---|---|
+| <img src="assets/icons/cista.svg" alt="" width="56"/> | **[Cista](https://github.com/thaleoo/cista)** | Encrypted password manager for the terminal | `active` |
+| <img src="assets/icons/atrio.svg" alt="" width="56"/> | **Atrio** | End-to-end encrypted messaging in the terminal | `in development` |
+| <img src="assets/icons/mimo.svg" alt="" width="56"/> | **[mimo](https://github.com/thaleoo/mimo)** | A small creature that keeps you company in the terminal | `v0.1.0` |
+| <img src="assets/icons/ising.svg" alt="" width="56"/> | **Computational physics** | Ising model, Monte Carlo, phase transitions | `ongoing` |
+| <img src="assets/icons/lorenz.svg" alt="" width="56"/> | **[Lorenz singularities](https://github.com/thaleoo/lorenz-singularities)** | Code and data for a preprint on periodic orbits in complex time | `in preparation` |
 
 ### Elsewhere
 

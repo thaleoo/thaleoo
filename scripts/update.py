@@ -17,6 +17,7 @@ from room import draw
 
 USER = os.environ.get("GITHUB_REPOSITORY_OWNER", "thaleoo")
 LATITUDE, LONGITUDE = 4.65, -74.08            # Bogotá: whose weather is in the window
+ZONE = timezone(timedelta(hours=-5))
 NOT_BOOKS = {"CSS", "SCSS", "HTML", "Dockerfile", "Makefile", "Batchfile", "PowerShell", "Inno Setup", "NSIS", "Ruby",
              "Jupyter Notebook", "Procfile", "Just"}
 
@@ -31,6 +32,13 @@ def get(url, github=False):
         return json.load(r)
 
 
+def by_owner(c):
+    """The owner's commit, also when its e-mail is not linked to the account."""
+    if c.get("author"):
+        return c["author"].get("login", "").lower() == USER.lower()
+    return c["commit"]["author"]["name"].lower() == USER.lower()
+
+
 def from_github():
     api = "https://api.github.com"
     repos = [r for r in get(f"{api}/users/{USER}/repos?type=owner&sort=pushed&per_page=100", True)
@@ -42,10 +50,11 @@ def from_github():
                 size[lang] = size.get(lang, 0) + n
         if i >= 12 or not r["size"]:
             continue
-        mine = get(f"{api}/repos/{USER}/{urllib.parse.quote(r['name'])}/commits?author={USER}&per_page=10", True)
-        mine = [c for c in mine if len(c["parents"]) < 2][:2]      # no merges, two per repository
+        found = get(f"{api}/repos/{USER}/{urllib.parse.quote(r['name'])}/commits?per_page=60", True)
+        mine = [c for c in found if by_owner(c) and len(c["parents"]) < 2
+                and c["commit"]["message"].strip().lower() != "initial commit"][:2]      # two per repository
         for c in mine:
-            when = datetime.fromisoformat(c["commit"]["author"]["date"].replace("Z", "+00:00"))
+            when = datetime.fromisoformat(c["commit"]["author"]["date"].replace("Z", "+00:00")).astimezone(ZONE)
             log.append((when, {"repo": r["name"], "date": f"{when.day} {when:%b}".lower(),
                                "message": c["commit"]["message"].split("\n")[0]}))
     if not log:
